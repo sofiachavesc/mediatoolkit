@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sofia Chaves - Media Kit 🌍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #FF6B35;
+            --secondary: #F7931E;
+            --accent: #6DAA2D;
+            --dark: #1a1a1a;
+            --light: #f8f9fa;
+            --purple: #8B5CF6;
+            --pink: #EC4899;
+            --cyan: #06B6D4;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            color: #fff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Scroll Animation */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .slide-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide-in-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .slide-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .scale-in {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .scale-in.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 50%, #1a1a2e 100%);
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 107, 53, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -100px;
+            left: -100px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            bottom: -100px;
+            right: -100px;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(20px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5em, 8vw, 5em);
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #FF6B35, #F7931E, #6DAA2D, #8B5CF6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: slideUp 1s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero p {
+            font-size: 1.3em;
+            opacity: 0.9;
+            margin-bottom: 20px;
+            animation: slideUp 1.2s ease-out;
+        }
+
+        .hero .handle {
+            display: inline-block;
+            font-size: 1.1em;
+            background: rgba(255, 107, 53, 0.2);
+            border: 2px solid var(--primary);
+            padding: 12px 24px;
+            border-radius: 50px;
+            margin-bottom: 30px;
+            animation: slideUp 1.4s ease-out;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: slideUp 1.6s ease-out;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.3);
+            transition: left 0.5s;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        /* Section Title */
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: clamp(2em, 6vw, 3.5em);
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-title p {
+            font-size: 1.1em;
+            opacity: 0.7;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 100px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 50px rgba(255, 107, 53, 0.2);
+        }
+
+        .stat-card:hover::before {
+            opacity: 1;
+        }
+
+        .stat-number {
+            font-size: clamp(2em, 5vw, 3.5em);
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            animation: countUp 2s ease-out forwards;
+        }
+
+        @keyframes countUp {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .stat-label {
+            font-size: 0.95em;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Content Series */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 100px;
+        }
+
+        .content-card {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.15) 0%, rgba(236, 72, 153, 0.15) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 35px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .content-card::before {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: top 0.8s;
+        }
+
+        .content-card:hover::before {
+            top: 100%;
+        }
+
+        .content-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--primary);
+            box-shadow: 0 30px 60px rgba(255, 107, 53, 0.25);
+        }
+
+        .content-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        .content-card h3 {
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .content-card p {
+            opacity: 0.8;
+            flex-grow: 1;
+            margin-bottom: 20px;
+        }
+
+        .content-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Audience Section */
+        .audience-section {
+            position: relative;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(6, 182, 212, 0.1) 100%);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            padding: 60px 40px;
+            border-radius: 20px;
+            margin-bottom: 100px;
+            backdrop-filter: blur(10px);
+        }
+
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .audience-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            transition: all 0.5s;
+        }
+
+        .audience-item:hover {
+            background: rgba(255, 107, 53, 0.15);
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .audience-item h3 {
+            font-size: 1.1em;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .audience-item p {
+            opacity: 0.8;
+            font-size: 0.95em;
+        }
+
+        /* Cases Section */
+        .cases-timeline {
+            position: relative;
+            padding: 40px 0;
+        }
+
+        .case-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            margin-bottom: 80px;
+        }
+
+        .case-item:nth-child(even) {
+            direction: rtl;
+        }
+
+        .case-item:nth-child(even) > * {
+            direction: ltr;
+        }
+
+        .case-content {
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.15) 0%, rgba(139, 92, 246, 0.15) 100%);
+            padding: 35px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .case-content h3 {
+            font-size: 1.6em;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, var(--pink), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .case-metrics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .metric {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 3px solid var(--primary);
+        }
+
+        .metric-number {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .metric-label {
+            font-size: 0.85em;
+            opacity: 0.7;
+            margin-top: 5px;
+        }
+
+        .case-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+            opacity: 0.9;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.15) 0%, rgba(6, 182, 212, 0.15) 100%);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            padding: 60px 40px;
+            border-radius: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            margin-bottom: 100px;
+        }
+
+        .contact-section h2 {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .contact-item {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            transition: all 0.4s;
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 107, 53, 0.2);
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .contact-item h3 {
+            font-size: 1.1em;
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+
+        .contact-item a {
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .contact-item a:hover {
+            color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid rgba(255, 107, 53, 0.2);
+            opacity: 0.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .case-item {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .case-item:nth-child(even) {
+                direction: ltr;
+            }
+
+            .hero h1 {
+                font-size: 2.5em;
+            }
+
+            .stat-card {
+                padding: 30px 20px;
+            }
+
+            .contact-section, .audience-section {
+                padding: 40px 20px;
+            }
+
+            .container {
+                padding: 60px 20px;
+            }
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+            animation: fadeInDown 1.5s ease-out 1s both;
+        }
+
+        .scroll-indicator:hover {
+            opacity: 1;
+        }
+
+        .scroll-indicator span {
+            font-size: 0.9em;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .scroll-indicator svg {
+            animation: bounce 2s infinite;
+            stroke: var(--primary);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(10px);
+            }
+            60% {
+                transform: translateY(5px);
+            }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Sofia Chaves</h1>
+            <p>🌍 Creadora de Contenido • Analista Política • Travel Storyteller</p>
+            <div class="handle">@sofiachaves.co</div>
+            <div class="cta-buttons">
+                <button class="btn btn-primary" onclick="scrollToSection('contact')">Trabajemos Juntos</button>
+            </div>
+            <div class="scroll-indicator" onclick="scrollToSection('stats')">
+                <span>Descubre más</span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="container" id="stats">
+        <div class="section-title fade-in-up">
+            <h2>Por Números</h2>
+            <p>Alcance real en últimos 30 días (Jun 13 - Jul 12)</p>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-card fade-in-up scale-in">
+                <div class="stat-number">23K</div>
+                <div class="stat-label">Seguidores Instagram</div>
+            </div>
+            <div class="stat-card fade-in-up scale-in">
+                <div class="stat-number">21K</div>
+                <div class="stat-label">Seguidores TikTok</div>
+            </div>
+            <div class="stat-card fade-in-up scale-in">
+                <div class="stat-number">1.9M</div>
+                <div class="stat-label">Views (30 días)</div>
+            </div>
+            <div class="stat-card fade-in-up scale-in">
+                <div class="stat-number">381K</div>
+                <div class="stat-label">Interactions</div>
+            </div>
+            <div class="stat-card fade-in-up scale-in">
+                <div class="stat-number">16.6%</div>
+                <div class="stat-label">Engagement Rate 🔥</div>
+            </div>
+            <div class="stat-card fade-in-up scale-in">
+                <div class="stat-number">79.6%</div>
+                <div class="stat-label">Audiencia Mujeres</div>
+            </div>
+            <div class="stat-card fade-in-up scale-in">
+                <div class="stat-number">80.3%</div>
+                <div class="stat-label">Posts | 19.1% Reels</div>
+            </div>
+            <div class="stat-card fade-in-up scale-in">
+                <div class="stat-number">25-34</div>
+                <div class="stat-label">Edad Prime (46.6%)</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Series -->
+    <section class="container">
+        <div class="section-title fade-in-up">
+            <h2>Mi Contenido</h2>
+            <p>Cuatro series que generan engagement real</p>
+        </div>
+        <div class="content-grid">
+            <div class="content-card fade-in-up slide-in-left">
+                <div class="content-icon">🌍</div>
+                <h3>Geopolítica LATAM</h3>
+                <p>Análisis profundo de política internacional, elecciones y crisis regionales. Tono sardónico, conversacional, afilado.</p>
+                <div class="content-tags">
+                    <span class="tag">Video</span>
+                    <span class="tag">Análisis</span>
+                    <span class="tag">Trending</span>
+                </div>
+            </div>
+            <div class="content-card fade-in-up slide-in-left">
+                <div class="content-icon">✈️</div>
+                <h3>Viajes & Destinos</h3>
+                <p>Reviews auténticos de hostales, restaurantes, destinos off-beat. 14+ países. Tips prácticos y storytelling visual.</p>
+                <div class="content-tags">
+                    <span class="tag">Reels</span>
+                    <span class="tag">Carousels</span>
+                    <span class="tag">Lifestyle</span>
+                </div>
+            </div>
+            <div class="content-card fade-in-up slide-in-left">
+                <div class="content-icon">🎬</div>
+                <h3>Documentales Cortos</h3>
+                <p>Producción visual cuidada. Narrativas inmersivas. Fotografía profesional, cinematografía, storytelling.</p>
+                <div class="content-tags">
+                    <span class="tag">Documentary</span>
+                    <span class="tag">Visual</span>
+                    <span class="tag">Viral</span>
+                </div>
+            </div>
+            <div class="content-card fade-in-up slide-in-left">
+                <div class="content-icon">📊</div>
+                <h3>Datos & Trends</h3>
+                <p>Deep dives en tendencias, datos sociales, insights culturales. Infografías y análisis que impactan.</p>
+                <div class="content-tags">
+                    <span class="tag">Data</span>
+                    <span class="tag">Insights</span>
+                    <span class="tag">Growth</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Audience -->
+    <section class="container">
+        <div class="audience-section fade-in-up">
+            <div class="section-title">
+                <h2>Tu Audiencia Ideal</h2>
+            </div>
+            <div class="audience-grid">
+                <div class="audience-item">
+                    <h3>🌎 Geografía</h3>
+                    <p><strong>Colombia</strong> 29.5%<br><strong>México</strong> 20.5%<br><strong>Argentina</strong> 13.3%<br><strong>Chile</strong> 9.2%<br><strong>Otros</strong> 27.5%</p>
+                </div>
+                <div class="audience-item">
+                    <h3>👥 Edad</h3>
+                    <p><strong>25-34</strong> 46.6%<br><strong>18-24</strong> 41.3%<br><strong>35-44</strong> 7.5%<br><strong>13-17</strong> 2.2%</p>
+                </div>
+                <div class="audience-item">
+                    <h3>⚡ Género</h3>
+                    <p><strong>Mujeres</strong> 79.6%<br><strong>Hombres</strong> 20.4%<br><br>Profesionales, emprendedoras, pensamiento crítico.</p>
+                </div>
+                <div class="audience-item">
+                    <h3>💡 Intereses</h3>
+                    <p>Política • Viajes<br>Sostenibilidad • Innovación<br>Cultura • Storytelling</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cases -->
+    <section class="container">
+        <div class="section-title fade-in-up">
+            <h2>Casos de Éxito</h2>
+            <p>Campañas reales con resultados comprobados</p>
+        </div>
+        <div class="cases-timeline">
+            <div class="case-item fade-in-up">
+                <div class="case-content">
+                    <h3>🏨 Hostelworld</h3>
+                    <p>Colaboración para promoción de destinos travel. Video viral en TikTok alcanzó engagement masivo entre viajeros.</p>
+                    <div class="case-metrics">
+                        <div class="metric">
+                            <div class="metric-number">50K</div>
+                            <div class="metric-label">Vistas</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-number">8.2%</div>
+                            <div class="metric-label">Engagement</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="case-image">✈️</div>
+            </div>
+
+            <div class="case-item fade-in-up">
+                <div class="case-content">
+                    <h3>🍽️ Grupo Seratta</h3>
+                    <p>Campaña multi-video para cadena de restaurantes. Series de reviews auténticas y storytelling culinario.</p>
+                    <div class="case-metrics">
+                        <div class="metric">
+                            <div class="metric-number">310K</div>
+                            <div class="metric-label">Reproducciones</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-number">12%+</div>
+                            <div class="metric-label">Engagement</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="case-image">🍽️</div>
+            </div>
+
+            <div class="case-item fade-in-up">
+                <div class="case-content">
+                    <h3>📱 Contenido Viral</h3>
+                    <p>Top posts alcanzando engagement masivo. Capítulos de geopolítica y lifestyle que crecen exponencialmente.</p>
+                    <div class="case-metrics">
+                        <div class="metric">
+                            <div class="metric-number">55K</div>
+                            <div class="metric-label">Likes (Post)</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-number">73.8K</div>
+                            <div class="metric-label">Shares (30d)</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="case-image">📊</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="container" id="contact">
+        <div class="contact-section fade-in-up">
+            <h2>¿Hablamos? 🚀</h2>
+            <p>Estoy disponible para proyectos LATAM y globales. Respondo en 24h.</p>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <h3>📧 Email</h3>
+                    <a href="mailto:sofia.chaves@hotmail.com">sofia.chaves@hotmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <h3>💬 WhatsApp</h3>
+                    <a href="https://wa.me/573163974295">+57 316 397 4295</a>
+                </div>
+                <div class="contact-item">
+                    <h3>📱 Instagram</h3>
+                    <a href="https://instagram.com/sofiachaves.co" target="_blank">@sofiachaves.co</a>
+                </div>
+                <div class="contact-item">
+                    <h3>🎵 TikTok</h3>
+                    <a href="https://tiktok.com/@sofiachaves.co" target="_blank">@sofiachaves.co</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>📍 Bogotá, Colombia • Disponible para proyectos LATAM & globales</p>
+        <p style="margin-top: 15px;">© 2024 Sofia Chaves. Creadora de Contenido.</p>
+    </footer>
+
+    <script>
+        // Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up, .slide-in-left, .slide-in-right, .scale-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth Scroll
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Parallax effect
+        window.addEventListener('scroll', () => {
+            const parallax = document.querySelector('.hero');
+            if (parallax) {
+                parallax.style.backgroundPosition = `0 ${window.scrollY * 0.5}px`;
+            }
+        });
+    </script>
+</body>
+</html>
